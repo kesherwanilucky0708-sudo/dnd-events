@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#570d20">
+
+<title>DND Events | Royal Wedding, Catering & Decoration</title>
+<meta name="description" content="DND Events offers royal wedding decoration, catering, traditional sweets, live food counters and complete wedding management.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --maroon:#570d20;
+ --dark:#260710;
+ --gold:#d5ad60;
+ --lightgold:#f2d99e;
+ --cream:#fffaf4;
+ --soft:#f4e9df;
+ --text:#30201e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ font-family:'Poppins',sans-serif;
+ background:var(--cream);
+ color:var(--text);
+}
+button,a{font-family:inherit}
+a{text-decoration:none}
+img{display:block;max-width:100%}
+header{
+ position:sticky;top:0;z-index:1000;
+ background:var(--maroon);color:white;
+ padding:13px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+ box-shadow:0 3px 15px #0002;
+}
+.logo{
+ font-family:'Cormorant Garamond',serif;
+ font-size:30px;font-weight:700;color:var(--gold);
+ letter-spacing:2px;
+}
+.logo small{
+ display:block;text-align:center;font:9px 'Poppins',sans-serif;
+ letter-spacing:4px;color:white;
+}
+nav{display:flex;align-items:center;gap:22px}
+nav a{color:white;font-size:13px;transition:.3s}
+nav a:hover{color:var(--gold)}
+.menu-btn{
+ display:none;background:none;border:0;color:white;
+ font-size:27px;cursor:pointer;
+}
+.btn{
+ display:inline-block;border:1px solid var(--gold);
+ background:var(--gold);color:var(--dark);
+ padding:13px 25px;border-radius:3px;
+ font-weight:600;font-size:13px;cursor:pointer;
+ transition:.3s;
+}
+.btn:hover{background:var(--lightgold);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--dark)}
+.hero{
+ min-height:590px;
+ background:linear-gradient(90deg,#19030bdc,#19030b66),
+ url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800') center/cover;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:45px 20px;color:white;
+}
+.hero-content{max-width:850px}
+.eyebrow{
+ color:var(--gold);letter-spacing:5px;
+ font-size:12px;text-transform:uppercase;margin-bottom:20px;
+}
+.hero h1{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(43px,7vw,76px);
+ line-height:1.05;color:var(--lightgold);margin-bottom:22px;
+}
+.hero p{font-size:15px;line-height:2;max-width:680px;margin:auto}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+section{padding:80px 7%}
+.section-title{
+ text-align:center;color:var(--maroon);
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(32px,5vw,46px);margin-bottom:12px;
+}
+.subtitle{
+ text-align:center;color:#806e64;
+ font-size:13px;line-height:1.9;
+ max-width:650px;margin:0 auto 38px;
+}
+.about{background:var(--soft);text-align:center}
+.about-content{max-width:850px;margin:auto}
+.about-content p{line-height:2;font-size:14px;color:#685750}
+.gold-line{
+ width:65px;height:2px;background:var(--gold);
+ margin:18px auto 25px;
+}
+.stats{
+ display:flex;justify-content:center;gap:45px;
+ flex-wrap:wrap;margin-top:35px;
+}
+.stat strong{
+ display:block;color:var(--maroon);
+ font-family:'Cormorant Garamond',serif;font-size:30px;
+}
+.stat span{font-size:11px;color:#77615a}
+.services{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+ gap:25px;
+}
+.service-card{
+ background:white;border:1px solid #eadbc5;
+ box-shadow:0 5px 20px #0000000c;
+ border-radius:7px;overflow:hidden;
+ transition:.35s;text-align:center;
+}
+.service-card:hover{
+ transform:translateY(-7px);
+ box-shadow:0 12px 28px #0002;
+}
+.service-card img{width:100%;height:205px;object-fit:cover}
+.service-card h3{
+ font-family:'Cormorant Garamond',serif;
+ font-size:25px;color:var(--maroon);padding:18px 12px 5px;
+}
+.service-card p{
+ padding:5px 17px;color:#76655d;font-size:12px;line-height:1.8;
+ min-height:65px;
+}
+.service-card .btn{margin:12px 0 22px}
+.why{background:var(--maroon);color:white}
+.why .section-title{color:var(--gold)}
+.why-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:22px;margin-top:35px;
+}
+.why-card{
+ border:1px solid #ffffff30;padding:28px 18px;
+ text-align:center;border-radius:6px;
+}
+.why-card .symbol{font-size:30px;color:var(--gold)}
+.why-card h3{
+ color:var(--gold);font-family:'Cormorant Garamond',serif;
+ font-size:23px;margin:12px 0;
+}
+.why-card p{font-size:12px;line-height:1.8;color:#eee}
+.gallery{background:var(--soft)}
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+}
+.gallery-grid img{
+ width:100%;height:230px;object-fit:cover;
+ border-radius:6px;cursor:pointer;transition:.3s;
+}
+.gallery-grid img:hover{transform:scale(1.025);filter:brightness(.85)}
+.lightbox{
+ position:fixed;inset:0;z-index:2000;
+ background:#000e;display:none;
+ align-items:center;justify-content:center;padding:25px;
+}
+.lightbox.active{display:flex}
+.lightbox img{max-width:95%;max-height:85vh;object-fit:contain}
+.lightbox button{
+ position:absolute;top:20px;right:25px;
+ border:0;background:transparent;color:white;
+ font-size:38px;cursor:pointer;
+}
+.booking{background:white}
+.booking-form{
+ max-width:700px;margin:auto;padding:30px;
+ background:var(--soft);border-radius:8px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.booking-form input,.booking-form select,.booking-form textarea{
+ width:100%;padding:14px;margin-bottom:13px;
+ border:1px solid #dfcdb8;border-radius:4px;
+ font-size:13px;font-family:inherit;background:white;
+ outline:none;
+}
+.booking-form input:focus,.booking-form select:focus,
+.booking-form textarea:focus{border-color:var(--maroon)}
+.booking-form button{width:100%;margin-top:8px}
+.contact{
+ background:var(--maroon);text-align:center;color:white;
+}
+.contact .section-title{color:var(--gold)}
+.contact p{font-size:13px;line-height:2;margin:10px 0}
+.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+footer{
+ background:var(--dark);color:#ddd;
+ text-align:center;padding:25px 15px;font-size:11px;line-height:2;
+}
+footer strong{color:var(--gold)}
+.whatsapp-float{
+ position:fixed;bottom:22px;right:20px;z-index:1500;
+ background:#25d366;color:white;border-radius:50%;
+ width:57px;height:57px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:25px;box-shadow:0 4px 15px #0003;
+}
+@media(max-width:800px){
+ header{padding:12px 5%}
+ .menu-btn{display:block}
+ nav{
+  display:none;position:absolute;top:100%;left:0;width:100%;
+  background:var(--maroon);padding:20px;
+  flex-direction:column;align-items:center;gap:20px;
+ }
+ nav.active{display:flex}
+ nav a{font-size:14px}
+ .hero{min-height:520px}
+ .gallery-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery-grid img{height:190px}
+ section{padding:60px 5%}
+}
+@media(max-width:500px){
+ .logo{font-size:25px}
+ .hero{min-height:490px}
+ .hero p{font-size:13px}
+ .form-grid{grid-template-columns:1fr;gap:0}
+ .booking-form{padding:20px 15px}
+ .gallery-grid{gap:9px}
+ .gallery-grid img{height:145px}
+ .stats{gap:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="#home" class="logo">
+  DND EVENTS
+  <small>ROYAL CELEBRATIONS</small>
+ </a>
+ <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+ <nav id="nav">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#booking">Booking</a>
+  <a href="#contact">Contact</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">Welcome to DND Events</div>
+  <h1>Make Your Moments Royal</h1>
+  <p>Creating unforgettable celebrations with royal wedding decoration, delicious catering, traditional sweets and complete event management.</p>
+  <div class="hero-actions">
+   <a href="#booking" class="btn">Book Your Event</a>
+   <a href="#services" class="btn btn-outline">Explore Services</a>
+  </div>
+ </div>
+</div>
+
+<section class="about" id="about">
+ <div class="about-content">
+  <h2 class="section-title">Welcome to DND Events</h2>
+  <div class="gold-line"></div>
+  <p>
+   At DND Events, we believe every celebration deserves something special.
+   We bring together beautiful wedding decorations, authentic traditional
+   food, delicious sweets and professional event management.
+   From intimate family functions to grand wedding celebrations,
+   we help make your special moments memorable.
+  </p>
+  <div class="stats">
+   <div class="stat"><strong>Royal</strong><span>Wedding Decor</span></div>
+   <div class="stat"><strong>Fresh</strong><span>Food & Sweets</span></div>
+   <div class="stat"><strong>Complete</strong><span>Event Services</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <h2 class="section-title">Our Premium Services</h2>
+ <p class="subtitle">Discover our services and explore complete details. Every celebration is planned with care and attention.</p>
+ <div class="services" id="serviceCards"></div>
+</section>
+
+<section class="why">
+ <h2 class="section-title">Why Choose DND Events?</h2>
+ <p class="subtitle" style="color:#ead8d2">We focus on making your celebrations special and memorable.</p>
+ <div class="why-grid">
+  <div class="why-card">
+   <div class="symbol">✦</div>
+   <h3>Royal Experience</h3>
+   <p>Beautiful arrangements for your special celebrations.</p>
+  </div>
+  <div class="why-card">
+   <div class="symbol">❖</div>
+   <h3>Quality Food</h3>
+   <p>Fresh food preparation and traditional flavours.</p>
+  </div>
+  <div class="why-card">
+   <div class="symbol">♛</div>
+   <h3>Personalized Plans</h3>
+   <p>Arrangements designed around your event requirements.</p>
+  </div>
+  <div class="why-card">
+   <div class="symbol">✧</div>
+   <h3>Complete Support</h3>
+   <p>Support for decoration, catering and event coordination.</p>
+  </div>
+ </div>
+</section>
+
+<section class="gallery" id="gallery">
+ <h2 class="section-title">Our Gallery</h2>
+ <p class="subtitle">Explore wedding decorations, celebrations and food arrangements.</p>
+ <div class="gallery-grid">
+  <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900" alt="Royal wedding decoration" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900" alt="Wedding table decoration" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1555244162-803834f70033?w=900" alt="Wedding catering" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900" alt="Wedding celebration" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=900" alt="Event celebration" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900" alt="Food arrangements" loading="lazy">
+ </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview">
+ <button id="closeLightbox" aria-label="Close image preview">×</button>
+ <img id="lightboxImage" src="" alt="Gallery preview">
+</div>
+
+<section class="booking" id="booking">
+ <h2 class="section-title">Book Your Event</h2>
+ <p class="subtitle">Share your event details. Our team can discuss your requirements on WhatsApp.</p>
+
+ <form class="booking-form" id="bookingForm">
+  <div class="form-grid">
+   <input type="text" id="name" placeholder="Your Full Name" required maxlength="80">
+   <input type="tel" id="phone" placeholder="Your Mobile Number" required pattern="[0-9+\-\s]{10,16}">
+  </div>
+
+  <select id="service" required>
+   <option value="">Select Your Service</option>
+   <option>Wedding Catering</option>
+   <option>Traditional Sweets</option>
+   <option>Live Food Counters</option>
+   <option>Wedding Decoration</option>
+   <option>Breakfast & Dinner</option>
+   <option>Only Halwai / Cooking Service</option>
+   <option>Complete Wedding Management</option>
+   <option>Other</option>
+  </select>
+
+  <div class="form-grid">
+   <input type="date" id="date" required>
+   <input type="number" id="guests" placeholder="Approx. Number of Guests" min="1">
+  </div>
+
+  <input type="text" id="location" placeholder="Event Location" required maxlength="150">
+  <textarea id="message" rows="4" placeholder="Tell us about your event (optional)" maxlength="1000"></textarea>
+  <button type="submit" class="btn">Send Booking on WhatsApp →</button>
+ </form>
+</section>
+
+<section class="contact" id="contact">
+ <h2 class="section-title">Let's Plan Something Beautiful</h2>
+ <p>Make your special day unforgettable with DND Events.</p>
+ <p>Wedding Decoration | Catering | Traditional Sweets | Event Management</p>
+ <div class="contact-actions">
+  <a class="btn" href="#booking">Book Your Event</a>
+  <a class="btn btn-outline" href="#" id="contactWhatsapp">WhatsApp Us</a>
+ </div>
+</section>
+
+<footer>
+ <p><strong>DND EVENTS</strong></p>
+ <p>Royal Wedding | Catering | Decoration | Event Management</p>
+ <p>© <span id="year"></span> DND Events. All Rights Reserved.</p>
+ <p>Making Your Celebrations Memorable.</p>
+</footer>
+
+<a href="#" id="floatingWhatsapp" class="whatsapp-float" aria-label="Chat on WhatsApp">☏</a>
+
+<script>
+// ===================================
+// ADD YOUR REAL WHATSAPP NUMBER HERE
+// Example: 919876543210
+// Do not use + or spaces.
+// ===================================
+const whatsappNumber = "91XXXXXXXXXX";
+
+const services = {
+ catering:{
+  title:"Wedding Catering",
+  image:"https://images.unsplash.com/photo-1555244162-803834f70033?w=1000",
+  description:"Make your wedding celebration delicious and memorable with professional wedding catering. We provide food arrangements, attractive presentation and organized dining services for your guests.",
+  features:["Complete wedding food arrangements","Indian and traditional food menus","Experienced catering staff","Buffet and dining arrangements","Hygienic food preparation","Customized menu options"]
+ },
+ sweets:{
+  title:"Traditional Sweets",
+  image:"https://images.unsplash.com/photo-1605197161470-5d9d2e5f2a7b?w=1000",
+  description:"Celebrate special occasions with traditional Indian sweets, rich flavours and carefully prepared mithai for weddings, festivals and family functions.",
+  features:["Traditional Indian mithai","Freshly prepared sweets","Customized sweet boxes","Wedding and festival orders","Quality ingredients","Bulk orders"]
+ },
+ live:{
+  title:"Live Food Counters",
+  image:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1000",
+  description:"Give your guests an exciting dining experience with live food counters and freshly prepared dishes at your celebration.",
+  features:["Live food preparation","Chaat and snack counters","Indian cuisine counters","Freshly prepared dishes","Attractive counter setup","Customized food options"]
+ },
+ decoration:{
+  title:"Wedding Decoration",
+  image:"https://images.unsplash.com/photo-1519741497674-611481863552?w=1000",
+  description:"Transform your wedding venue into a beautiful royal celebration with elegant decoration, floral arrangements and creative event styling.",
+  features:["Royal wedding stage decoration","Flower decoration","Entry gate decoration","Mandap decoration","Lighting and backdrop setup","Customized decoration themes"]
+ },
+ breakfast:{
+  title:"Breakfast & Dinner",
+  image:"https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=1000",
+  description:"Arrange delicious breakfast and dinner services for weddings, family functions and special occasions with organized food preparation and serving.",
+  features:["Breakfast arrangements","Dinner arrangements","Traditional food options","Fresh food preparation","Professional serving staff","Customized menus"]
+ },
+ halwai:{
+  title:"Only Halwai / Cooking Service",
+  image:"https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1000",
+  description:"Hire experienced halwai and cooking professionals for weddings and family functions. Enjoy authentic taste and traditional food preparation.",
+  features:["Experienced halwai team","Traditional Indian cooking","Bulk cooking arrangements","Customized menu","Fresh food preparation","Cooking staff support"]
+ },
+ management:{
+  title:"Complete Wedding Management",
+  image:"https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1000",
+  description:"Let us help coordinate your special day, from planning and decoration to catering and event arrangements.",
+  features:["Wedding planning support","Decoration coordination","Catering coordination","Food and guest arrangements","Event coordination","Complete celebration support"]
+ }
+};
+
+function openWhatsApp(message){
+ if(!/^91[0-9]{10}$/.test(whatsappNumber)){
+  alert("Please add your correct WhatsApp number in the code first.");
+  return;
+ }
+ const url="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message);
+ window.open(url,"_blank","noopener,noreferrer");
+}
+
+// SERVICE CARDS
+const cards=document.getElementById("serviceCards");
+
+Object.entries(services).forEach(([key,item])=>{
+ const card=document.createElement("article");
+ card.className="service-card";
+
+ const img=document.createElement("img");
+ img.src=item.image;
+ img.alt=item.title;
+ img.loading="lazy";
+
+ const title=document.createElement("h3");
+ title.textContent=item.title;
+
+ const description=document.createElement("p");
+ description.textContent=item.description.substring(0,105)+"...";
+
+ const button=document.createElement("button");
+ button.className="btn";
+ button.type="button";
+ button.textContent="View Details →";
+ button.addEventListener("click",()=>openServicePage(key));
+
+ card.append(img,title,description,button);
+ cards.appendChild(card);
+});
+
+// EACH SERVICE OPENS IN A NEW BROWSER TAB
+function openServicePage(key){
+ const item=services[key];
+ if(!item)return;
+
+ // Open tab immediately during the click to avoid popup blocking.
+ const newTab=window.open("about:blank","_blank");
+
+ if(!newTab){
+  alert("Please allow pop-ups for this website and try again.");
+  return;
+ }
+
+ const list=item.features.map(feature=>
+  "<li>"+escapeHTML(feature)+"</li>"
+ ).join("");
+
+ const title=escapeHTML(item.title);
+ const description=escapeHTML(item.description);
+ const image=escapeHTML(item.image);
+
+ const page=`
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="theme-color" content="#570d20">
+ <title>${title} | DND Events</title>
+ <style>
+ *{box-sizing:border-box}
+ body{margin:0;background:#fffaf4;color:#30201e;font-family:Arial,sans-serif}
+ header{background:#570d20;color:white;text-align:center;padding:23px}
+ header h2{color:#d5ad60;margin:0;font-family:Georgia,serif;letter-spacing:2px}
+ .hero{min-height:340px;background:linear-gradient(#25030b99,#25030b99),url('${image}') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+ .hero h1{color:#f2d99e;font-family:Georgia,serif;font-size:clamp(32px,6vw,52px)}
+ main{max-width:850px;margin:45px auto;padding:0 22px}
+ h2{color:#570d20;font-family:Georgia,serif;margin-top:30px}
+ p{line-height:1.9;color:#66534c}
+ ul{line-height:2.2;padding-left:23px;color:#66534c}
+ li::marker{color:#d5ad60}
+ .btn{display:inline-block;background:#d5ad60;color:#260710;padding:14px 23px;border-radius:4px;text-decoration:none;font-weight:bold;margin:10px 8px 10px 0;border:0;cursor:pointer}
+ .back{background:#570d20;color:white}
+ footer{margin-top:55px;background:#260710;color:white;text-align:center;padding:22px}
+ </style>
+ </head>
+ <body>
+ <header>
+  <h2>DND EVENTS</h2>
+  <p style="color:white">ROYAL CELEBRATIONS</p>
+ </header>
+ <div class="hero"><h1>${title}</h1></div>
+ <main>
+  <h2>About This 
